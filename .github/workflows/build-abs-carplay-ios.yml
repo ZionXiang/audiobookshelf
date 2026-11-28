@@ -13,8 +13,13 @@ jobs:
     timeout-minutes: 90
 
     steps:
-      - name: Check out sources
+      # 注意：这里取的是「客户端」仓库 audiobookshelf-app，
+      # 不是服务端 advplyr/audiobookshelf。工作流本身可以放在任意你的仓库里。
+      - name: Check out client sources
         uses: actions/checkout@v4
+        with:
+          repository: advplyr/audiobookshelf-app
+          ref: master
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
